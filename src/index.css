@@ -1,0 +1,329 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme Tokens ──────────────────────────────────────────────
+   Every colour on the site comes from these RGB triplets, so Tailwind
+   can add opacity (bg-gold/10, text-fg/70) and both themes stay in sync.
+   Dark  = the original cinematic palette.
+   Light = the warm "paper" palette from the Press section.            */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --c-bg:       10 10 15;      /* page                      */
+  --c-bg2:      18 18 26;      /* alternate band             */
+  --c-deep:     5 5 8;         /* deepest panels             */
+  --c-surface:  26 26 38;      /* cards, panels              */
+  --c-line:     42 42 58;      /* borders, dividers          */
+  --c-fg:       245 240 232;   /* primary text               */
+  --c-muted:    138 138 154;   /* secondary text             */
+  --c-gold:     201 168 76;    /* accent (text, rules, fills)*/
+  --c-gold-hi:  232 201 106;   /* accent hover / active      */
+  --c-on-gold:  10 10 15;      /* text placed on a gold fill */
+  --c-scrim:    0 0 0;         /* overlays / veils over photography */
+  --c-glow:     201 168 76;    /* soft blurred glows         */
+  --c-gold-inv: 122 90 32;     /* gold on an inverted fill   */
+  --c-shade:    0 0 0;         /* shadows                    */
+
+  --gold-g1: #F4E291;          /* .gold-title gradient       */
+  --gold-g2: #C9A84C;
+  --gold-g3: #8B6B23;
+  --gold-shadow: rgba(201, 168, 76, 0.28);
+  --grain-opacity: 0.04;
+  --grain-blend: normal;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sprocket-fill: #F5F0E8;
+  --paper-noise: .10;
+  --sel-bg: #C9A84C;
+  --sel-fg: #0A0A0F;
+
+  /* legacy names (still used by the Films page + toggle) */
+  --color-bg:           rgb(var(--c-bg));
+  --color-bg-secondary: rgb(var(--c-bg2));
+  --color-surface:      rgb(var(--c-surface));
+  --color-border:       rgb(var(--c-line));
+  --color-border-soft:  rgb(var(--c-line) / 0.6);
+  --color-text-primary: rgb(var(--c-fg));
+  --color-text-muted:   rgb(var(--c-muted));
+  --color-text-faint:   rgb(var(--c-line));
+  --color-gold:         rgb(var(--c-gold));
+  --color-gold-hover:   rgb(var(--c-gold-hi));
+  --color-gold-dim:     rgb(var(--c-gold) / 0.15);
+  --color-gold-light:   rgb(var(--c-gold-hi));
+  --scrollbar-track:    rgb(var(--c-bg));
+  background-color: rgb(var(--c-bg));
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --c-bg:       245 240 232;   /* #F5F0E8 paper              */
+  --c-bg2:      237 232 223;   /* #EDE8DF                    */
+  --c-deep:     232 226 213;   /* #E8E2D5                    */
+  --c-surface:  228 222 205;   /* #E4DECD                    */
+  --c-line:     200 190 168;   /* #C8BEA8                    */
+  --c-fg:       26 23 20;      /* #1A1714 ink                */
+  --c-muted:    107 94 74;     /* #6B5E4A                    */
+  --c-gold:     122 90 32;     /* #7A5A20 (Press-section gold)*/
+  --c-gold-hi:  90 64 20;      /* #5A4014                    */
+  --c-on-gold:  245 240 232;
+  --c-scrim:    245 240 232;
+  --c-glow:     222 186 92;
+  --c-gold-inv: 201 168 76;
+  --c-shade:    60 44 20;
+
+  --gold-g1: #A07A2E;
+  --gold-g2: #7A5A20;
+  --gold-g3: #4F3A12;
+  --gold-shadow: rgba(122, 90, 32, 0.18);
+  --grain-opacity: 0.03;
+  --grain-blend: multiply;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .09 0 0 0 0 .07 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --sprocket-fill: #1A1714;
+  --paper-noise: .10;
+  --sel-bg: #7A5A20;
+  --sel-fg: #F5F0E8;
+}
+
+/* Optional: Custom classes for easier use */
+.font-cinzel {
+  font-family: 'Cinzel', serif;
+}
+
+/* ── Base Reset ── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: none !important;
+}
+
+html {
+  scroll-behavior: initial;
+}
+
+body {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* ── Typography ── */
+.heading-serif {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.label-caps {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ── Grain Overlay ── */
+body::after {
+  content: "";
+  position: fixed;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  animation: grain-shift 0.8s steps(1) infinite;
+  background-image: var(--grain-img);
+  mix-blend-mode: var(--grain-blend);
+  opacity: var(--grain-opacity);
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.4s ease;
+}
+
+@keyframes grain-shift {
+  0%   { transform: translate(0, 0); }
+  17%  { transform: translate(-4%, 3%); }
+  33%  { transform: translate(3%, -5%); }
+  50%  { transform: translate(-6%, -2%); }
+  67%  { transform: translate(5%, 4%); }
+  83%  { transform: translate(-2%, 6%); }
+}
+
+/* Projector flicker + light leak + anamorphic streak (hero) */
+@keyframes projector-flicker {
+  0%, 100% { opacity: 1; }
+  7%  { opacity: .94; }
+  8%  { opacity: 1; }
+  43% { opacity: .97; }
+  44% { opacity: 1; }
+  71% { opacity: .95; }
+  72% { opacity: 1; }
+}
+@keyframes leak-drift {
+  0%, 100% { transform: translate3d(0,0,0) scale(1); opacity: .35; }
+  50%      { transform: translate3d(6%,-4%,0) scale(1.15); opacity: .6; }
+}
+@keyframes streak-sweep {
+  0%   { transform: translateX(-60%); opacity: 0; }
+  20%  { opacity: .9; }
+  100% { transform: translateX(60%); opacity: 0; }
+}
+.projector-flicker { animation: projector-flicker 6s linear infinite; }
+.light-leak {
+  background: radial-gradient(60% 60% at 0% 0%, rgba(255,140,40,.35), transparent 70%),
+              radial-gradient(50% 50% at 100% 100%, rgba(139,26,26,.35), transparent 70%);
+  mix-blend-mode: screen;
+  animation: leak-drift 9s ease-in-out infinite;
+}
+.anamorphic-streak {
+  background: linear-gradient(90deg, transparent, rgba(232,201,106,.0) 15%, rgba(232,201,106,.55) 50%, rgba(232,201,106,.0) 85%, transparent);
+  mix-blend-mode: screen;
+  filter: blur(1px);
+  animation: streak-sweep 7s ease-in-out infinite;
+}
+
+/* cursor-follow spotlight on cards (set --mx/--my from JS) */
+.spot::after {
+  content: '';
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  transition: opacity .4s ease;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--c-gold) / .16), transparent 70%);
+}
+.spot:hover::after { opacity: 1; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-gold));
+  border-radius: 10px;
+}
+
+/* ── Theme transition on all elements ── */
+*,
+*::before,
+*::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.35s;
+  transition-timing-function: ease;
+}
+
+/* Exclude transitions on motion elements to avoid conflicts */
+[data-framer-motion] {
+  transition: none !important;
+}
+
+/* ═════════════════════════════════════════════════════════════
+   CINEMA SYSTEM — shared by the scene transitions and sections
+   ═════════════════════════════════════════════════════════════ */
+.font-display   { font-family: 'Cinzel', serif; }
+.font-editorial { font-family: 'Playfair Display', serif; }
+
+::selection { background: var(--sel-bg); color: var(--sel-fg); }
+
+:focus-visible {
+  outline: 2px solid rgb(var(--c-gold));
+  outline-offset: 3px;
+}
+
+/* 35mm sprocket holes — repeat along the top/bottom edge of a film strip */
+.sprocket {
+  height: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Crect x='6' y='3.5' width='10' height='7' rx='1.6' fill='%23F5F0E8' fill-opacity='.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Warm paper texture for the light "dossier" and "press room" scenes */
+.paper-grain {
+  background-color: rgb(var(--c-bg));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .33 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+[data-theme="dark"] .paper-grain, :root:not([data-theme]) .paper-grain {
+  background-image: none;
+}
+
+/* Clapperboard stripes */
+.clapper-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(var(--c-bg)) 0 26px,
+    rgb(var(--c-fg)) 26px 52px
+  );
+}
+
+/* Gold title treatment used on the opening credits */
+.gold-title {
+  background: linear-gradient(to bottom, var(--gold-g1) 0%, var(--gold-g2) 45%, var(--gold-g3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+/* same treatment, always the bright "on black" gradient (for dark cards / photo overlays) */
+.gold-title-fixed {
+  background: linear-gradient(to bottom, #F4E291 0%, #C9A84C 45%, #8B6B23 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* vertical sprocket holes — run down the edges of a vertical film strip */
+.sprocket-v {
+  width: 14px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22'%3E%3Crect x='3.5' y='6' width='7' height='10' rx='1.6' fill='%23F5F0E8' fill-opacity='.2'/%3E%3C/svg%3E");
+  background-repeat: repeat-y;
+  background-position: center;
+}
+
+/* Hide scrollbars on custom scrollers */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* ── Press & Contact scenes ── */
+@keyframes passShine { 0% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+@keyframes radar-ping {
+  0%   { transform: scale(0.15); opacity: .7; }
+  100% { transform: scale(1);    opacity: 0; }
+}
+@keyframes radar-sweep { to { transform: rotate(360deg); } }
+@keyframes reel-spin { to { transform: rotate(360deg); } }
+.radar-ping  { animation: radar-ping 4s ease-out infinite; transform-origin: center; }
+.radar-sweep { animation: radar-sweep 6s linear infinite; transform-origin: center; }
+.reel-spin   { animation: reel-spin 40s linear infinite; transform-origin: center; }
+
+/* press tiles: the icon is drawn in again on hover */
+@keyframes epk-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.group:hover .epk-icon path, .group:focus-visible .epk-icon path { stroke-dasharray: 1; animation: epk-draw 0.9s ease-out forwards; }
+
+/* sprocket holes: light-on-dark film in the dark theme, ink-on-paper in the light theme */
+[data-theme="light"] .sprocket {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='14'%3E%3Crect x='6' y='3.5' width='10' height='7' rx='1.6' fill='%231A1714' fill-opacity='.22'/%3E%3C/svg%3E");
+}
+[data-theme="light"] .sprocket-v {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='22'%3E%3Crect x='3.5' y='6' width='7' height='10' rx='1.6' fill='%231A1714' fill-opacity='.22'/%3E%3C/svg%3E");
+}
+
+/* cursor dot: the difference blend only looks right on dark; plain on paper */
+[data-theme="light"] .cursor-dot { mix-blend-mode: normal; }
+
+/* the Hero always uses the dark palette (data-theme="dark" on the section), so its light-leak / streak effects stay on in both themes */
+
+/* modal backdrop: near-black in dark, a warm ink veil in light */
+.modal-scrim { background: rgb(0 0 0 / .95); }
+[data-theme="light"] .modal-scrim { background: rgb(26 23 20 / .72); }
+
+/* ── Hero slide timer (v13) ──
+   The active tab's bar fills over the slide length; when it finishes, the hero moves to the next slide.
+   Pausing the animation (hover / focus / modal open) pauses the timer with it. */
+@keyframes hero-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-fill {
+  transform-origin: left center;
+  animation: hero-fill var(--slide-ms, 7000ms) linear forwards;
+  animation-play-state: var(--play, running);
+}

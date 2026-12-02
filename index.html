@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Theme: applied before first paint so there is no dark/light flash. Saved choice -> else dark. -->
+    <meta name="theme-color" content="#0A0A0F" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('srhp-theme');
+          if (t !== 'light' && t !== 'dark') t = 'dark';
+          document.documentElement.setAttribute('data-theme', t);
+          document.documentElement.style.colorScheme = t;
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'light' ? '#F5F0E8' : '#0A0A0F');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    
+    <!-- Primary Meta Tags -->
+    <title>SRHP Films | American Independent Film Production Studio</title>
+    <meta name="title" content="SRHP Films | American Independent Film Production Studio" />
+    <meta name="description" content="SRHP FILMS is a premier film production house specializing in cinematic storytelling, commercial production, and independent filmmaking." />
+    <meta name="keywords" content="SRHP FILMS, film production, movie studio, cinematography, independent films, commercial video production, director" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="author" content="SRHP FILMS" />
+
+    <!-- Open Graph / Facebook (Social Media SEO) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://srhpfilms.com/" /> <!-- Replace with your actual URL -->
+    <meta property="og:title" content="SRHP Films | American Independent Film Production Studio" />
+    <meta property="og:description" content="From concept to screen, SRHP FILMS brings visionary stories to life. Explore our latest film projects and productions." />
+    <meta property="og:image" content="https://srhpfilms.com/favicon-512.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://srhpfilms.com/" />
+    <meta name="twitter:title" content="SRHP Films | American Independent Film Production Studio" />
+    <meta name="twitter:description" content="Official site of SRHP FILMS. Specialized in high-quality cinematic production and storytelling." />
+    <meta name="twitter:image" content="https://srhpfilms.com/favicon-512.png" />
+
+  </head>
+  <body>
+    <!-- No-script for SEO fallback -->
+    <noscript>You need to enable JavaScript to view the SRHP FILMS portfolio.</noscript>
+    
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
